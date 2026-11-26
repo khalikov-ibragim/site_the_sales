@@ -26,7 +26,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: backend
-          image: docker.io/glimpl/site_the_sales-back:latest
+          image: docker.io/glimpl/site_the_sales-back:d351a64
           imagePullPolicy: Always
           ports:
             - name: http

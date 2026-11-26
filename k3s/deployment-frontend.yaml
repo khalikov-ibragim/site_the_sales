@@ -26,7 +26,7 @@ spec: #спецификация
       restartPolicy: Always #политика рестарта контейнеров deployment = always
       containers:
         - name: frontend #Имя контейнера внутри pod
-          image: docker.io/glimpl/site_the_sales-front:latest
+          image: docker.io/glimpl/site_the_sales-front:d351a64
           imagePullPolicy: IfNotPresent #Всегда стараться подтянуть образ удобно при ;latest
           ports:
             - name: http

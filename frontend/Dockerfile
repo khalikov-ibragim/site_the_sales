@@ -1,4 +1,4 @@
-FROM docker.io/library/nginx:1.27.5-alphine
+FROM docker.io/library/nginx:1.27.5-alpine
 
 WORKDIR /usr/share/nginx/html 
 

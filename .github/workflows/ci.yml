@@ -136,8 +136,16 @@ jobs:
           kubectl -n site-the-sales set image deployment/backend backend=glimpl/site_the_sales-back:${GITHUB_SHA::7}
 
           # Ждём выката    
-          kubectl -n site-the-sales rollout status deployment/frontend --timeout=120s
-          kubectl -n site-the-sales rollout status deployment/backend --timeout=120s
+          if ! kubectl -n site-the-sales rollout status deployment/frontend --timeout=120s; then
+            echo "Rollout не удался, начинаю откат..."
+            kubectl -n site-the-sales rollout undo deployment/frontend
+            exit 1
+          fi 
+          if ! kubectl -n site-the-sales rollout status deployment/backend --timeout=120s; then
+            echo "Rollout не удался, начинаю откат..."
+            kubectl -n site-the-sales rollout undo deployment/backend
+            exit 1
+          fi 
 
           # Удаляем job миграций после успешного завершения  
           kubectl -n site-the-sales delete job db-migrate-${GITHUB_SHA::7} --ignore-not-found=true
